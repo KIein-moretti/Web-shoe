@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shop Bán Giày</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #f5f5f7;
+      --white: #ffffff;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --text: #1a1a2e;
+      --subtext: #666;
+      --border: #e0e0e0;
+      --sidebar-w: 72px;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    /* ─── Browser chrome ─── */
+    .browser-wrap {
+      width: 100%;
+      max-width: 960px;
+      margin: 24px auto;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+      background: var(--white);
+    }
+
+    .browser-bar {
+      background: #ececec;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #d8d8d8;
+    }
+
+    .dots { display: flex; gap: 6px; }
+    .dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+    }
+    .dot.r { background: #ff5f57; }
+    .dot.y { background: #ffbd2e; }
+    .dot.g { background: #28c840; }
+
+    .url-bar {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 13px;
+      color: #444;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .url-bar svg { color: #888; flex-shrink: 0; }
+
+    /* ─── App shell ─── */
+    .app-shell {
+      display: flex;
+      height: calc(100vh - 120px);
+      min-height: 600px;
+    }
+
+    /* ─── Sidebar ─── */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: #f0efff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 0;
+      gap: 4px;
+      border-right: 1px solid var(--border);
+    }
+
+    .menu-icon {
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      color: #444;
+    }
+    .menu-icon:hover { background: #e0ddf7; }
+
+    .sidebar-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 10px 0;
+      width: 100%;
+      cursor: pointer;
+      color: #888;
+      font-size: 10px;
+      font-weight: 500;
+    }
+    .sidebar-item .icon-wrap {
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      transition: background 0.2s;
+    }
+    .sidebar-item:hover .icon-wrap { background: #e0ddf7; }
+    .sidebar-item.active { color: var(--accent); }
+    .sidebar-item.active .icon-wrap {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .sidebar-edit {
+      margin-bottom: 10px;
+    }
+    .edit-btn {
+      width: 44px; height: 44px;
+      background: var(--accent);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(108,92,231,0.4);
+    }
+
+    /* ─── Main content ─── */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      background: var(--white);
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0;
+      background: var(--white);
+      z-index: 10;
+    }
+
+    .back-btn {
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      cursor: pointer;
+      color: #333;
+    }
+    .back-btn:hover { background: var(--bg); }
+
+    .topbar-title {
+      flex: 1;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin-left: 8px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .action-btn {
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      cursor: pointer;
+      color: #555;
+    }
+    .action-btn:hover { background: var(--bg); }
+
+    /* ─── Hero images ─── */
+    .hero-section {
+      padding: 20px 20px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .hero-card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #f8f8ff;
+      border: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 200px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .hero-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mini-card {
+      width: 110px;
+      height: 94px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f8f8f8;
+      border: 1px solid #eee;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .mini-card:hover { transform: scale(1.03); }
+    .mini-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    /* Show all */
+    .show-all-row {
+      display: flex;
+      justify-content: flex-end;
+      padding: 10px 20px 0;
+    }
+    .show-all {
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .show-all:hover { text-decoration: underline; }
+
+    /* ─── Danh sách section ─── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 20px 20px 10px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .section-header svg { color: #888; }
+
+    /* List items */
+    .list-items {
+      padding: 0 12px;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--border);
+      gap: 14px;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: background 0.15s;
+    }
+    .list-item:hover { background: #fafafa; }
+    .list-item:last-child { border-bottom: none; }
+
+    .item-thumb {
+      width: 56px; height: 56px;
+      border-radius: 10px;
+      background: #f0f0f8;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .item-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+    .item-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .item-desc {
+      font-size: 12px;
+      color: var(--subtext);
+      line-height: 1.4;
+    }
+
+    .item-more {
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      color: #aaa;
+      cursor: pointer;
+    }
+    .item-more:hover { background: var(--bg); }
+
+    /* Shoe placeholder images using CSS */
+    .shoe-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+    .shoe-placeholder.sm { font-size: 28px; }
+
+    svg { display: block; }
+  </style>
+</head>
+<body>
+
+<div class="browser-wrap">
+  <!-- Browser chrome -->
+  <div class="browser-bar">
+    <div class="dots">
+      <div class="dot r"></div>
+      <div class="dot y"></div>
+      <div class="dot g"></div>
+    </div>
+    <div class="url-bar">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      www.url.com
+    </div>
+  </div>
+
+  <!-- App shell -->
+  <div class="app-shell">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <!-- Menu hamburger -->
+      <div class="menu-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </div>
+
+      <!-- Edit button -->
+      <div class="sidebar-edit">
+        <div class="edit-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5">
+            <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Nav items -->
+      <div class="sidebar-item active">
+        <div class="icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4l3 3"/>
+          </svg>
+        </div>
+        Giày Nam
+      </div>
+
+      <div class="sidebar-item">
+        <div class="icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4l3 3"/>
+          </svg>
+        </div>
+        Giày Nữ
+      </div>
+
+      <div class="sidebar-item">
+        <div class="icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+          </svg>
+        </div>
+        Tư Vấn
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="main">
+      <!-- Topbar -->
+      <div class="topbar">
+        <div class="back-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </div>
+        <div class="topbar-title">Shop Bán Giày</div>
+        <div class="topbar-actions">
+          <div class="action-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/>
+            </svg>
+          </div>
+          <div class="action-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <div class="action-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero image grid -->
+      <div class="hero-section">
+        <div class="hero-grid">
+          <!-- Card 1: Nike Air Force 1 -->
+          <div class="hero-card">
+            <img 
+              src="image/tải xuống.jpg"
+              alt="Nike Air Force 1"
+              onerror="this.style.display='none'; this.parentNode.querySelector('.shoe-placeholder').style.display='flex';"
+            />
+            <div class="shoe-placeholder" style="display:none;">👟</div>
+          </div>
+
+          <!-- Card 2: Adidas Superstar -->
+          <div class="hero-card">
+            <img
+              src="image/tải xuống (1).jpg"
+              alt="Adidas Superstar"
+              onerror="this.style.display='none'; this.parentNode.querySelector('.shoe-placeholder').style.display='flex';"
+            />
+            <div class="shoe-placeholder" style="display:none;">👟</div>
+          </div>
+
+          <!-- Mini cards -->
+          <div class="hero-mini">
+            <div class="mini-card">
+              <img
+                src="image/pngtree-beige-trendy-boots-fashion-female-shoes-still-life-stylish-chelsea-boots-png-image_11910367.png"
+                alt="Boot 1"
+                onerror="this.style.display='none'; this.parentNode.querySelector('.shoe-placeholder').style.display='flex';"
+              />
+              <div class="shoe-placeholder sm" style="display:none;">👢</div>
+            </div>
+            <div class="mini-card">
+              <img
+                src="image/tải xuống (2).jpg"
+                alt="Boot 2"
+                onerror="this.style.display='none'; this.parentNode.querySelector('.shoe-placeholder').style.display='flex';"
+              />
+              <div class="shoe-placeholder sm" style="display:none;">👞</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Show all -->
+      <div class="show-all-row">
+        <a href="#" class="show-all">Show all</a>
+      </div>
+
+      <!-- Danh sách -->
+      <div class="section-header">
+        Danh Sách
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </div>
+
+      <div class="list-items">
+
+        <!-- Giày Nam -->
+        <div class="list-item">
+          <div class="item-thumb">
+            <img
+              src="image/tải xuống.jpg"
+              alt="Giày Nam"
+              onerror="this.style.display='none'; this.parentNode.querySelector('.shoe-placeholder').style.display='flex';"
+            />
+            <div class="shoe-placeholder sm" style="display:none;">👟</div>
+          </div>
+          <div class="item-info">
+            <div class="item-name">Giày Nam</div>
+            <div class="item-desc">Nếu có bất cứ vấn đề gì về giày xin liên hệ qua hotline hoặc phần tư vấn</div>
+          </div>
+          <div class="item-more">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Giày Nữ -->
+        <div class="list-item">
+          <div class="item-thumb">
+            <img
+              src="image/tải xuống (1).jpg"
+              alt="Giày Nữ"
+              onerror="this.style.display='none'; this.parentNode.querySelector('.shoe-placeholder').style.display='flex';"
+            />
+            <div class="shoe-placeholder sm" style="display:none;">👠</div>
+          </div>
+          <div class="item-info">
+            <div class="item-name">Giày Nữ</div>
+            <div class="item-desc">Nếu có bất cứ vấn đề gì về giày xin liên hệ qua hotline hoặc phần tư vấn</div>
+          </div>
+          <div class="item-more">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Tư Vấn -->
+        <div class="list-item">
+          <div class="item-thumb">
+            <img
+              src="image/pngtree-consultation-worldwide-icon-simple-style-png-image_1767440.jpg"
+              alt="Tư Vấn"
+              onerror="this.style.display='none'; this.parentNode.querySelector('.shoe-placeholder').style.display='flex';"
+            />
+            <div class="shoe-placeholder sm" style="display:none;">💬</div>
+          </div>
+          <div class="item-info">
+            <div class="item-name">Tư Vấn</div>
+            <div class="item-desc">Nếu có bất cứ vấn đề gì về giày xin liên hệ qua hotline hoặc phần tư vấn</div>
+          </div>
+          <div class="item-more">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /main -->
+  </div><!-- /app-shell -->
+</div><!-- /browser-wrap -->
+
+</body>
+</html>
